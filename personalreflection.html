@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Personal Reflection Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            scroll-behavior: smooth;
+            padding-top: 70px;
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            margin: 0;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 0;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 20px 25px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #5e35b1, #9c27b0);
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #5e35b1;
+        }
+
+        nav ul li a:hover::before {
+            width: 80%;
+        }
+
+        nav ul li a.active {
+            color: #5e35b1;
+            background: rgba(94, 53, 177, 0.1);
+        }
+
+        nav ul li a.active::before {
+            width: 80%;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.05)" /></svg>');
+            background-size: 100px 100px;
+            animation: movePattern 20s linear infinite;
+        }
+
+        @keyframes movePattern {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 100px 100px;
+            }
+        }
+
+        header h1 {
+            font-size: 3em;
+            position: relative;
+            z-index: 1;
+            animation: fadeInDown 1s ease-out;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header p {
+            font-size: 1.2em;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        section {
+            background-color: white;
+            margin: 30px auto;
+            padding: 35px;
+            max-width: 900px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            animation: slideIn 0.8s ease-out;
+            border-top: 5px solid #5e35b1;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(94, 53, 177, 0.2);
+        }
+
+        h2 {
+            color: #5e35b1;
+            font-size: 2em;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #5e35b1, #9c27b0);
+            transition: width 0.5s ease;
+        }
+
+        section:hover h2::after {
+            width: 100%;
+        }
+
+        h2::before {
+            content: '✨';
+            margin-right: 10px;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.6;
+                transform: scale(1.2);
+            }
+        }
+
+        section p {
+            line-height: 1.9;
+            color: #555;
+            font-size: 1.05em;
+            text-align: justify;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 100%);
+            color: #555;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #5e35b1, #9c27b0);
+            animation: slideTop 2s linear infinite;
+        }
+
+        @keyframes slideTop {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        footer p {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="homepage.html">🏠 Home</a></li>
+            <li><a href="personalreflection.html" class="active">📖 Reflection</a></li>
+            <li><a href="communicationservice.html">🤝 Service</a></li>
+            <li><a href="inspirationalpage.html">✨ Portfolio</a></li>
+            <li><a href="educationalpage.html">📚 Education</a></li>
+            <li><a href="faithtechnology.html">⚡ Faith & Tech</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>📖 Personal Reflection</h1>
+        <p>Faith • Integrity • Responsible Digital Citizenship</p>
+    </header>
+
+    <section>
+        <h2>Reflection on Faith</h2>
+        <p>
+            Faith guides my decisions and helps me remain hopeful during challenges.
+            It encourages kindness, patience, and respect for others in both my
+            personal life and online interactions.
+        </p>
+    </section>
+
+    <section>
+        <h2>Reflection on Integrity</h2>
+        <p>
+            Integrity means doing the right thing even when no one is watching.
+            As a student, I strive to be honest in my work, respectful to others,
+            and accountable for my actions.
+        </p>
+    </section>
+
+    <section>
+        <h2>Responsible Digital Citizenship</h2>
+        <p>
+            Being a responsible digital citizen means using technology safely,
+            respectfully, and wisely. I aim to protect my privacy, avoid harmful
+            content, and communicate positively online.
+        </p>
+    </section>
+
+    <footer>
+        <p>Created by: Juliemar Bartolo | © 2025</p>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Faith & Technology | Digital Ethics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: #333;
+            scroll-behavior: smooth;
+            padding-top: 70px;
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            margin: 0;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 0;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 20px 25px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #4facfe;
+        }
+
+        nav ul li a:hover::before {
+            width: 80%;
+        }
+
+        nav ul li a.active {
+            color: #4facfe;
+            background: rgba(79, 172, 254, 0.1);
+        }
+
+        nav ul li a.active::before {
+            width: 80%;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, white, transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        header h1 {
+            font-size: 3.2em;
+            animation: fadeInScale 1s ease-out;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        header p {
+            font-style: italic;
+            font-size: 1.2em;
+            margin-top: 15px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 40px 20px;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #0077b6;
+            font-size: 2em;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #0077b6, #00f2fe);
+            transition: width 0.5s ease;
+        }
+
+        section:hover h2::after {
+            width: 100%;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            border-left: 5px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, #4facfe, #00f2fe);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 12px 30px rgba(79, 172, 254, 0.3);
+        }
+
+        ul {
+            line-height: 2;
+            padding-left: 20px;
+        }
+
+        ul li {
+            margin: 10px 0;
+            position: relative;
+            padding-left: 10px;
+            transition: all 0.3s ease;
+        }
+
+        ul li::before {
+            content: '✓';
+            position: absolute;
+            left: -20px;
+            color: #00f2fe;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        ul li:hover {
+            color: #0077b6;
+            transform: translateX(5px);
+        }
+
+        ul li:hover::before {
+            opacity: 1;
+        }
+
+        .highlight {
+            color: #0077b6;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 15px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #f0f9ff 100%);
+            border-radius: 10px;
+            margin-top: 15px;
+            display: block;
+            border-left: 4px solid #0077b6;
+            animation: highlightPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes highlightPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 rgba(0, 119, 182, 0);
+            }
+
+            50% {
+                box-shadow: 0 0 20px rgba(0, 119, 182, 0.3);
+            }
+        }
+
+        footer {
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(79, 172, 254, 0.1), transparent);
+            animation: footerShine 3s infinite;
+        }
+
+        @keyframes footerShine {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        footer p {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Icon animations */
+        .icon-animate {
+            display: inline-block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="homepage.html">🏠 Home</a></li>
+            <li><a href="personalreflection.html">📖 Reflection</a></li>
+            <li><a href="communicationservice.html">🤝 Service</a></li>
+            <li><a href="inspirationalpage.html">✨ Portfolio</a></li>
+            <li><a href="educationalpage.html" class="active">📚 Education</a></li>
+            <li><a href="faithtechnology.html">⚡ Faith & Tech</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1><span class="icon-animate">💻</span> Faith & Technology <span class="icon-animate">✝️</span></h1>
+        <p>Using Digital Tools to Spread Kindness, Truth, and Light</p>
+    </header>
+
+    <section>
+        <h2>Why Digital Ethics Matter</h2>
+        <div class="card">
+            <p>
+                In today’s digital world, our words and actions online have real impact.
+                Ethical digital behavior reflects integrity, respect, and responsibility.
+                Technology should be used not to harm, but to uplift and inspire others.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Practicing Kindness Online</h2>
+        <div class="card">
+            <ul>
+                <li>Think before you post or comment</li>
+                <li>Use respectful and encouraging language</li>
+                <li>Stand against cyberbullying</li>
+                <li>Support others through positive messages</li>
+            </ul>
+            <p class="highlight">
+                “Kind words are like honey—sweet to the soul and healthy for the body.” (Proverbs 16:24)
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Honesty in Digital Creation</h2>
+        <div class="card">
+            <ul>
+                <li>Give credit when using others’ work</li>
+                <li>Avoid plagiarism and misinformation</li>
+                <li>Be truthful in online content</li>
+                <li>Create original and meaningful work</li>
+            </ul>
+            <p class="highlight">
+                Integrity online reflects integrity in life.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Technology as a Tool for Faith</h2>
+        <div class="card">
+            <p>
+                Technology can be a powerful tool to share hope, encouragement, and spiritual messages.
+                Websites, social media, videos, and apps can all be used to spread light in the digital space.
+            </p>
+            <ul>
+                <li>Share inspirational messages and scriptures</li>
+                <li>Create positive content on social media</li>
+                <li>Use digital platforms for outreach and service</li>
+                <li>Encourage unity and understanding online</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>Be a Digital Light</h2>
+        <div class="card">
+            <p>
+                Every post, comment, and creation is an opportunity to reflect kindness, honesty,
+                and faith. Choose to be a light in the digital world.
+            </p>
+            <p class="highlight">
+                “Let your light shine before others.” – Matthew 5:16
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Faith & Technology | Spreading Light Through Digital Responsibility</p>
+    </footer>
+
+</body>
+
+</html>
